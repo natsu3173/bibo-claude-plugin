@@ -22,12 +22,13 @@ hold.
 - **Bank reconciliation.** Your bank statement matched with the books, with
   the adjusting entries prepared as drafts.
 - **Approvals.** What is waiting for your approval, and approving your own
-  step after you confirm each document (when your company allows it). As
-  with Approve on the screen, the last approval step posts the document.
+  step (or rejecting it with your reason, where the screen offers that)
+  after you confirm each document, when your company allows it. As with
+  Approve on the screen, the last approval step posts the document.
 - **Print and download.** Any report as PDF, Excel or CSV.
 
-Claude saves or approves only after you say yes in the conversation, and
-only when your company allows it. Claude never voids, cancels or deletes a
+Claude saves, approves or rejects only after you say yes in the
+conversation, and only when your company allows it. Claude never voids, cancels or deletes a
 record, never approves a document you prepared, and discards a draft only
 when you ask. What saving and approving do is set out under
 [What this plugin runs and sends](#what-this-plugin-runs-and-sends).
@@ -92,18 +93,24 @@ connector. The skills work with either address.
 - Everything goes through the BiBo connector, with your sign-in. Each call
   is checked against your roles and business units and is written to your
   company's activity log in BiBo › Claude.
-- Customer contact details are never returned, and cashiers are shown under
-  pseudonyms.
+- Customer contact details are never returned: e-mail addresses and phone
+  numbers are also left out of the text of records. In sales figures and
+  screens, cashiers and staff are shown under pseudonyms; a document waiting
+  for your approval shows who it is for, such as the employee asking for
+  leave.
 - Records are prepared as drafts first, and drafts are kept in your
   company's BiBo database. A draft is saved only when you press Save in
   BiBo, or when you confirm in Claude and your company allows saving from
-  Claude. Saving works as on BiBo's screens: vouchers and requests wait
-  for approval, a check payment is recorded and posted against its posted
-  voucher, and a transfer is created ready for delivery.
+  Claude. Pressing Save in BiBo saves it as the screen does (approved at
+  once if you hold AUTO-APPROVE). Saved from Claude, vouchers and requests
+  wait for approval; a check payment is recorded and posted at once against
+  its posted voucher; and a transfer is created already approved, ready for
+  delivery. Saving sends BiBo's usual approval e-mails.
 - Approving from Claude, when your company allows it, works like Approve on
-  BiBo's screen: you approve your own step after you confirm each
-  document, and a document is posted when yours is its last approval step.
-  Claude never approves a document you prepared.
+  BiBo's screen: you approve your own step (or reject it with your reason,
+  where the screen offers that) after you confirm each document, and a
+  document is posted when yours is its last approval step. Claude never
+  decides a document you prepared.
 - Voiding, cancelling and deleting records stay on BiBo's screens.
 - When your company turns on Documents from Claude, the PDF reports and
   slides Claude makes are kept in BiBo › Claude › Documents, and the

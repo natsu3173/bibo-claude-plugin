@@ -6,6 +6,30 @@ Changes to the BiBo connector itself (new reports, record kinds or rules)
 reach Claude as soon as the server is updated, without reinstalling. They are
 listed under the release that follows them.
 
+## 1.2.3 (2026-12-22)
+
+- Updated skills: `bibo-db-accounting`, `bibo-db-approvals`,
+  `bibo-db-bank-recon`, `bibo-db-books-check`, `bibo-db-dashboard`,
+  `bibo-db-inventory`, `bibo-db-inventory-requests`, `bibo-db-print-export`,
+  `bibo-db-reports`, `bibo-db-sales`, `bibo-db-scan-to-entry`,
+  `bibo-db-screens`, `bibo-db-switch-account` and `bibo-db-vouchers`.
+- Updated the plugin's description and links and the plugin's README.
+- The BiBo connector changed in Approvals, Bank reconciliation, Prepared
+  records and Connection, sign-in and limits. Claude gets these changes from
+  the server, without reinstalling.
+- Every text now says exactly what saving does: saved from Claude, vouchers
+  and requests wait for approval, a check payment is posted at once and a
+  transfer is created already approved; pressing Save in BiBo saves as the
+  screen does (approved at once for someone who holds AUTO-APPROVE); saving
+  sends BiBo's usual approval e-mails.
+- Approving from Claude can also reject, with the person's reason, where the
+  screen offers it; texts and the approval page now say so.
+- Connector: e-mail addresses and phone numbers are left out of the text the
+  approval tools return; save_prepared_records and approve_documents are
+  marked open-world (they send BiBo's e-mails); the bank reconciliation and
+  adjustment texts say what is kept (two-day results, drafts); Claude asks
+  before discarding rows with problems.
+
 ## 1.2.2 (2026-12-21)
 
 - Updated skills: `bibo-db-accounting`, `bibo-db-approvals`,
@@ -109,7 +133,8 @@ listed under the release that follows them.
   - `bibo-db-inventory`: stock on hand, value, cover and the restocking plan.
   - `bibo-db-sales`: sales report, sales analysis and POS reports.
   - `bibo-db-switch-account`: sign out, or switch company or person.
-- Read-only: nothing is saved, posted or approved from Claude.
+- This first version only read: 1.0.0 saved, posted and approved nothing
+  from Claude (saving and approving came in 1.1.0).
 - No `.mcp.json`: each BiBo company has its own connector address
   (`<company API address>/api/mcp.php`), added once in Claude › Settings ›
   Connectors.

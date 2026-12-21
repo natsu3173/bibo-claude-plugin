@@ -22,12 +22,12 @@ description: "Use when the person wants BiBo inventory requests prepared, e.g. \
 - Reading is the default. Records are only prepared as drafts with the
   prepare tools, and saved (save_prepared_records) or approved
   (approve_documents) only when the connection offers that tool and the
-  person said yes in this conversation. Saving and approving work as on
-  BiBo's screens: a saved check payment is posted at once, a saved
-  transfer is ready for delivery, and approving the last step posts the
+  person said yes in this conversation. Saved from Claude, vouchers and
+  requests wait for approval, but a check payment is posted at once and a
+  transfer is created already approved; approving the last step posts the
   document. Say so before the person confirms. Nothing is voided, cancelled
-  or deleted from Claude; a draft is discarded only when the person asks. When a tool is not offered, the person does it on
-  BiBo's screens.
+  or deleted from Claude; a draft is discarded only when the person asks.
+  When a tool is not offered, the person does it on BiBo's screens.
 - Amounts are pesos and dates are Manila dates. Say which report and which
   period every figure comes from.
 - Never invent, merge, round away or plug a figure to make things agree.
@@ -55,8 +55,8 @@ description: "Use when the person wants BiBo inventory requests prepared, e.g. \
    Save on the draft card. When the connection offers
    `save_prepared_records`, call it only after the person says yes in this
    conversation (`confirmed_by_person` true). Spoilage and consumption
-   requests are saved Pending for approval, but a transfer is created ready
-   for delivery, as Create on the Transfers screen does: say so before the
+   requests are saved Pending for approval, but a transfer is created already
+   approved, ready for delivery, as Create on the Transfers screen does: say so before the
    person confirms.
 5. **Afterwards.** Give the request numbers BiBo answered. Approval,
    receiving and posting follow BiBo's usual steps.

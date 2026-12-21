@@ -22,12 +22,12 @@ description: "Use when the person wants a bank account reconciled in BiBo, e.g. 
 - Reading is the default. Records are only prepared as drafts with the
   prepare tools, and saved (save_prepared_records) or approved
   (approve_documents) only when the connection offers that tool and the
-  person said yes in this conversation. Saving and approving work as on
-  BiBo's screens: a saved check payment is posted at once, a saved
-  transfer is ready for delivery, and approving the last step posts the
+  person said yes in this conversation. Saved from Claude, vouchers and
+  requests wait for approval, but a check payment is posted at once and a
+  transfer is created already approved; approving the last step posts the
   document. Say so before the person confirms. Nothing is voided, cancelled
-  or deleted from Claude; a draft is discarded only when the person asks. When a tool is not offered, the person does it on
-  BiBo's screens.
+  or deleted from Claude; a draft is discarded only when the person asks.
+  When a tool is not offered, the person does it on BiBo's screens.
 - Amounts are pesos and dates are Manila dates. Say which report and which
   period every figure comes from.
 - Never invent, merge, round away or plug a figure to make things agree.
@@ -47,8 +47,9 @@ description: "Use when the person wants a bank account reconciled in BiBo, e.g. 
    column is money in (a ledger export), and `date_order` only when its dates
    are ambiguous.
 3. **Reconcile.** Call `reconcile_bank_statement` with `business_unit`,
-   `account`, `period_from`, `period_to` and the `statement`. Nothing is
-   saved. When the answer lists `statement.problems`, re-read those lines
+   `account`, `period_from`, `period_to` and the `statement`. It changes no
+   record (with Documents from Claude on, the result is kept two days so a
+   document can quote it). When the answer lists `statement.problems`, re-read those lines
    from the file and call it again before anything else.
 4. **Explain the result.** Lead with the headline and the reconciliation
    statement: the adjusted bank balance against the adjusted book balance.
@@ -67,8 +68,9 @@ description: "Use when the person wants a bank account reconciled in BiBo, e.g. 
    `bibo_prepare_options` with kind journal_voucher) and, in
    `contra_accounts`, the other account for any line BiBo could not
    place. It prepares journal voucher drafts. The person saves them (see
-   bibo-db-vouchers), and they are approved on Journal Voucher before they
-   post.
+   bibo-db-vouchers). Saved from Claude, they wait for approval on Journal
+   Voucher before they post; saved in BiBo by someone who holds
+   AUTO-APPROVE, they post at once, as on the screen.
 
 ## Good to know
 

@@ -27,16 +27,21 @@ reads, prepares, stores and logs.
   their roles hold and the screens their functions open. It returns results
   to Claude for the conversation in which the person asked for them.
 - Customer contact details (such as phone numbers, e-mail addresses and
-  addresses) are never returned. Cashiers are shown under pseudonyms.
+  addresses) are never returned, and e-mail addresses and phone numbers are
+  left out of the text of records. In sales figures and screens, cashiers
+  and staff are shown under pseudonyms; a document waiting for the person's
+  approval shows who it is for (for example the employee asking for leave).
 - It reads, and prepares records as drafts only while the company allows
   it. It saves a record or approves a document only when the company has
   turned that on, the person holds the BiBo function for it, and the
-  person confirmed it. Saving works as on BiBo's screens: vouchers and
-  requests wait for approval, a check payment is recorded and posted
-  against its posted voucher, and a transfer is created ready for delivery.
-  Approving works like Approve on the screen: a document is posted when the
-  person's step is its last. It never voids, cancels or deletes a record,
-  and never approves a document the person prepared. Prepared drafts are
+  person confirmed it. Saved from Claude, vouchers and requests wait for
+  approval, a check payment is recorded and posted at once against its
+  posted voucher, and a transfer is created already approved, ready for
+  delivery; saving sends BiBo's usual approval e-mails. Approving (or
+  rejecting with the person's reason, where the screen offers it) works like
+  the screen's own button: a document is posted when the person's approval
+  is its last step. It never voids, cancels or deletes a record, and never
+  decides a document the person prepared. Prepared drafts are
   kept in the company's own BiBo database; a draft is discarded only
   when the person asks, and stays there marked discarded.
 - Pictures and PDFs of receipts or bills that the person shares are read by
