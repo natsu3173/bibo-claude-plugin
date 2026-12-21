@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bibo": {
+      "type": "http",
+      "url": "https://biboadmin.com/api/mcp.php"
+    }
+  }
+}

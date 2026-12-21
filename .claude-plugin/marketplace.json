@@ -1,0 +1,35 @@
+{
+  "name": "bibo",
+  "owner": {
+    "name": "BiBo Business Technologies Inc.",
+    "email": "customersupport@biboadmin.com",
+    "url": "https://biboph.app"
+  },
+  "metadata": {
+    "description": "BiBo's skills and the BiBo connector for Claude."
+  },
+  "plugins": [
+    {
+      "name": "bibo-db",
+      "source": "./plugins/bibo-db",
+      "description": "BiBo skills for Claude through your company's BiBo connector: reports, screens and dashboards for your own business units, ledger analysis, books checks and bank reconciliation, vouchers, petty cash, journal vouchers, expense and inventory requests prepared as drafts (also from receipt photos), approvals, and PDF, Excel or CSV files. Nothing is saved or approved without your yes; nothing is posted from Claude.",
+      "category": "productivity",
+      "keywords": [
+        "bibo-db",
+        "bibo",
+        "accounting",
+        "reports",
+        "sales",
+        "pos",
+        "inventory",
+        "dashboard",
+        "books-check",
+        "bank-reconciliation",
+        "vouchers",
+        "approvals",
+        "drafts"
+      ],
+      "homepage": "https://biboph.app"
+    }
+  ]
+}

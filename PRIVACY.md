@@ -1,0 +1,81 @@
+# Privacy policy: BiBo for Claude
+
+Last updated: December 21, 2026
+
+This policy covers the BiBo connector for Claude and the BiBo plugin for
+Claude (`bibo-db`, with the `bibo-db-*` skills). Both are provided by
+BiBo Business Technologies Inc. ("we", "us"). Your company's use of BiBo itself is covered by
+the BiBo User Agreement and Privacy Notice.
+
+## What the plugin does on your device
+
+The plugin is made of written instructions (skills) and the address of the
+BiBo connector (`https://biboadmin.com/api/mcp.php`). It runs no program on your device, and
+it collects, stores and sends nothing by itself.
+
+## What the connector does
+
+- It works only after a person in a company that uses BiBo, signed in to
+  BiBo, approves the connection and confirms it with their BiBo
+  password. Claude then works as that person, in that company.
+- It works only while a super admin of that company has switched Claude on,
+  and only for people who hold the AI-CLAUDE-CONNECTOR function or are super
+  admins.
+- It reads only what that person may open in BiBo: the business units
+  their roles hold and the screens their functions open. It returns results
+  to Claude for the conversation in which the person asked for them.
+- Customer contact details (such as phone numbers, e-mail addresses and
+  addresses) are never returned. Cashiers are shown under pseudonyms.
+- It reads, and prepares records as drafts only while the company allows
+  it. It saves a record or approves a document only when the company has
+  turned that on, the person holds the BiBo function for it, and the
+  person confirmed it. Saved records wait for approval. It never posts,
+  voids or deletes anything in BiBo. Prepared drafts are kept in the
+  company's own BiBo database.
+- Pictures and PDFs of receipts or bills that the person shares are read by
+  Claude. The connector receives only the values Claude read from them, not
+  the files.
+
+## What we store
+
+- **The connection:** who approved it, for which company, what it may do, and
+  when. Access tokens last one hour and are renewed for at most 30 days. A
+  connection ends after 90 days at the latest, and at once when the person
+  changes their password, is made inactive, or the connection is ended in
+  BiBo › Claude or from Claude.
+- **The activity log:** every call made through the connector, with the
+  person, the connection, the tool, the outcome and the IP address it came
+  from. The person can read their own activity, and the company's super
+  admins can read all of it, in BiBo › Claude. It is deleted after 180
+  days unless the company keeps it longer.
+- **Downloads:** a report asked for as PDF, Excel or CSV is not stored. The
+  file is made when its download link is opened; the link works for 15
+  minutes and only while the connection is active.
+
+These are kept in your company's BiBo database with your other BiBo
+records, until your company clears them or closes its account.
+
+We do not receive or store your Claude conversations. The connector receives
+only the requests Claude makes to it.
+
+## Anthropic
+
+Results returned by the connector become part of your conversation with
+Claude, which is provided by Anthropic. Anthropic handles them under its own
+terms and privacy policy and your Claude account settings.
+
+## Sharing
+
+We do not sell the data the connector handles, and we do not use it for
+advertising. We share it only with the service providers that host and run
+BiBo for us, or when the law requires it.
+
+## Your rights
+
+Under the Data Privacy Act of 2012 (Republic Act No. 10173), you may ask to
+see, correct or delete personal data about you. Ask your company's BiBo
+administrator first, since your company controls its records, or contact us.
+
+## Contact
+
+BiBo Business Technologies Inc., customersupport@biboadmin.com, https://biboph.app
