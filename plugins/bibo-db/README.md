@@ -22,11 +22,15 @@ hold.
 - **Bank reconciliation.** Your bank statement matched with the books, with
   the adjusting entries prepared as drafts.
 - **Approvals.** What is waiting for your approval, and approving your own
-  step after you confirm each document (when your company allows it).
+  step after you confirm each document (when your company allows it). As
+  with Approve on the screen, the last approval step posts the document.
 - **Print and download.** Any report as PDF, Excel or CSV.
 
-Nothing is posted, voided or deleted from Claude, and nothing is saved or
-approved without your yes.
+Claude saves or approves only after you say yes in the conversation, and
+only when your company allows it. Claude never voids, cancels or deletes a
+record, and never approves a document you prepared. What saving and
+approving do is set out under
+[What this plugin runs and sends](#what-this-plugin-runs-and-sends).
 
 ## Before you start
 
@@ -89,10 +93,21 @@ connector. The skills work with either address.
   company's activity log in BiBo › Claude.
 - Customer contact details are never returned, and cashiers are shown under
   pseudonyms.
-- Records are prepared as drafts first. A draft is saved only when you press
-  Save in BiBo, or when you confirm in Claude and your company allows
-  saving from Claude. Saved records wait for approval as usual. Posting,
-  voiding and deleting stay on BiBo's screens.
+- Records are prepared as drafts first, and drafts are kept in your
+  company's BiBo database. A draft is saved only when you press Save in
+  BiBo, or when you confirm in Claude and your company allows saving from
+  Claude. Saving works as on BiBo's screens: vouchers and requests wait
+  for approval, a check payment is recorded and posted against its posted
+  voucher, and a transfer is created ready for delivery.
+- Approving from Claude, when your company allows it, works like Approve on
+  BiBo's screen: you approve your own step after you confirm each
+  document, and a document is posted when yours is its last approval step.
+  Claude never approves a document you prepared.
+- Voiding, cancelling and deleting records stay on BiBo's screens.
+- When your company turns on Documents from Claude, the PDF reports and
+  slides Claude makes are kept in BiBo › Claude › Documents, and the
+  report results Claude receives are kept for two days so that a document
+  can quote them.
 
 ## Updates
 
@@ -109,4 +124,4 @@ See the [privacy policy](https://github.com/natsu3173/bibo-claude-plugin/blob/ma
 
 E-mail customersupport@biboadmin.com or visit https://biboph.app.
 
-BiBo Business Technologies Inc.
+BIBO TECHNOLOGIES CORP

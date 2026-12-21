@@ -6,6 +6,27 @@ Changes to the BiBo connector itself (new reports, record kinds or rules)
 reach Claude as soon as the server is updated, without reinstalling. They are
 listed under the release that follows them.
 
+## 1.2.1 (2026-12-21)
+
+- Updated skills: `bibo-db-accounting`, `bibo-db-approvals`,
+  `bibo-db-bank-recon`, `bibo-db-books-check`, `bibo-db-dashboard`,
+  `bibo-db-inventory`, `bibo-db-inventory-requests`, `bibo-db-print-export`,
+  `bibo-db-reports`, `bibo-db-sales`, `bibo-db-scan-to-entry`,
+  `bibo-db-screens`, `bibo-db-switch-account` and `bibo-db-vouchers`.
+- Updated the plugin's description and links, the license and the plugin's
+  README.
+- The BiBo connector changed in Prepared records and Connection, sign-in and
+  limits. Claude gets these changes from the server, without reinstalling.
+- Listing, README, privacy policy, skills and the connector's tool texts
+  corrected to say what saving and approving really do: saving works as on
+  BiBo's screens (vouchers and requests wait for approval, a check payment is
+  posted against its posted voucher, a transfer is ready for delivery), and
+  approving the last step posts the document. Nothing is voided, cancelled or
+  deleted from Claude.
+- Privacy policy: prepared drafts, documents from Claude and the two-day
+  report results are now listed under what is stored. The provider is BIBO
+  TECHNOLOGIES CORP.
+
 ## 1.2.0 (2026-12-21)
 
 - Published on GitHub (`natsu3173/bibo-claude-plugin`) as a Claude
@@ -52,10 +73,10 @@ listed under the release that follows them.
 - The connector (no reinstall needed for these): records prepared as drafts
   while the company's Drafts from Claude setting is on (the default); saving
   them with Save in BiBo, or from Claude after a yes, only with Saving from
-  Claude on and the AI-CLAUDE-SAVE function (saved records are Pending for
-  approval); approving from Claude only with Approvals from Claude on and the
-  new AI-CLAUDE-APPROVE function. Nothing is posted, voided or deleted from
-  Claude.
+  Claude on and the AI-CLAUDE-SAVE function (saved as the screens save them,
+  never auto-approved: see 1.2.1); approving from Claude only with Approvals
+  from Claude on and the new AI-CLAUDE-APPROVE function. Nothing is voided or
+  deleted from Claude.
 - Database: `database/migrations/2026-12-19_bibo_db_claude_drafts.sql`.
 
 ## 1.0.0 (2026-12-15)

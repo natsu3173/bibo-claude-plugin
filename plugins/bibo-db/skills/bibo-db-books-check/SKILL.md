@@ -1,6 +1,6 @@
 ---
 name: bibo-db-books-check
-description: "Use when the person wants the BiBo books checked, e.g. \"why doesn't the balance sheet balance\", \"does the trial balance balance\", \"check the books before closing\", \"find duplicate entries\", \"which entries don't add up\", \"is anything still pending\", \"anything posted in a closed month\" or \"is the suspense account cleared\". It runs BiBo's books check for the person's business units and period, explains each finding and gives the corrections as journal lines, which can be prepared as journal voucher drafts for the person to save; nothing is posted from here."
+description: "Use when the person wants the BiBo books checked, e.g. \"why doesn't the balance sheet balance\", \"does the trial balance balance\", \"check the books before closing\", \"find duplicate entries\", \"which entries don't add up\", \"is anything still pending\", \"anything posted in a closed month\" or \"is the suspense account cleared\". It runs BiBo's books check for the person's business units and period, explains each finding and gives the corrections as journal lines, which can be prepared as journal voucher drafts for the person to save (saved journal vouchers wait for approval); the check itself changes nothing."
 ---
 
 # Checking the books in BiBo
@@ -22,9 +22,12 @@ description: "Use when the person wants the BiBo books checked, e.g. \"why doesn
 - Reading is the default. Records are only prepared as drafts with the
   prepare tools, and saved (save_prepared_records) or approved
   (approve_documents) only when the connection offers that tool and the
-  person said yes in this conversation. Nothing is posted, voided or deleted
-  from Claude. When a tool is not offered, the person does it on BiBo's
-  screens.
+  person said yes in this conversation. Saving and approving work as on
+  BiBo's screens: a saved check payment is posted at once, a saved
+  transfer is ready for delivery, and approving the last step posts the
+  document. Say so before the person confirms. Nothing is voided, cancelled
+  or deleted from Claude. When a tool is not offered, the person does it on
+  BiBo's screens.
 - Amounts are pesos and dates are Manila dates. Say which report and which
   period every figure comes from.
 - Never invent, merge, round away or plug a figure to make things agree.

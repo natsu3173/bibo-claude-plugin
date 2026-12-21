@@ -4,7 +4,7 @@ Last updated: December 21, 2026
 
 This policy covers the BiBo connector for Claude and the BiBo plugin for
 Claude (`bibo-db`, with the `bibo-db-*` skills). Both are provided by
-BiBo Business Technologies Inc. ("we", "us"). Your company's use of BiBo itself is covered by
+BIBO TECHNOLOGIES CORP ("we", "us"). Your company's use of BiBo itself is covered by
 the BiBo User Agreement and Privacy Notice.
 
 ## What the plugin does on your device
@@ -29,9 +29,13 @@ it collects, stores and sends nothing by itself.
 - It reads, and prepares records as drafts only while the company allows
   it. It saves a record or approves a document only when the company has
   turned that on, the person holds the BiBo function for it, and the
-  person confirmed it. Saved records wait for approval. It never posts,
-  voids or deletes anything in BiBo. Prepared drafts are kept in the
-  company's own BiBo database.
+  person confirmed it. Saving works as on BiBo's screens: vouchers and
+  requests wait for approval, a check payment is recorded and posted
+  against its posted voucher, and a transfer is created ready for delivery.
+  Approving works like Approve on the screen: a document is posted when the
+  person's step is its last. It never voids, cancels or deletes a record,
+  and never approves a document the person prepared. Prepared drafts are
+  kept in the company's own BiBo database.
 - Pictures and PDFs of receipts or bills that the person shares are read by
   Claude. The connector receives only the values Claude read from them, not
   the files.
@@ -48,12 +52,26 @@ it collects, stores and sends nothing by itself.
   from. The person can read their own activity, and the company's super
   admins can read all of it, in BiBo › Claude. It is deleted after 180
   days unless the company keeps it longer.
+- **Prepared drafts:** the records Claude prepares, with the values it read
+  from pictures, and whether each was saved or discarded. They stay with
+  your company's other BiBo records.
+- **Documents from Claude:** only while the company has turned this on.
+  The PDF reports and PowerPoint decks Claude makes are kept in BiBo ›
+  Claude › Documents (the file, its title, its business units and who made
+  it) until the person who made one, or a super admin, deletes it there.
+  The person who made a document, the company's super admins, and people who
+  may open BiBo › Claude and hold every business unit it covers can open
+  it. While this is on, the report results Claude receives are also kept
+  for two days, for the person who ran them, so that a document can quote
+  them.
 - **Downloads:** a report asked for as PDF, Excel or CSV is not stored. The
   file is made when its download link is opened; the link works for 15
   minutes and only while the connection is active.
 
 These are kept in your company's BiBo database with your other BiBo
-records, until your company clears them or closes its account.
+records (document files on BiBo's server, sent only to signed-in people
+who may open them), until your company clears them or closes its account,
+except where a shorter time is given above.
 
 We do not receive or store your Claude conversations. The connector receives
 only the requests Claude makes to it.
@@ -78,4 +96,4 @@ administrator first, since your company controls its records, or contact us.
 
 ## Contact
 
-BiBo Business Technologies Inc., customersupport@biboadmin.com, https://biboph.app
+BIBO TECHNOLOGIES CORP, customersupport@biboadmin.com, https://biboph.app
