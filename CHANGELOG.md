@@ -113,8 +113,7 @@ listed under the release that follows them.
   them with Save in BiBo, or from Claude after a yes, only with Saving from
   Claude on and the AI-CLAUDE-SAVE function (saved as described in 1.2.3);
   approving from Claude only with Approvals from Claude on and the new
-  AI-CLAUDE-APPROVE function. Nothing is voided or
-  deleted from Claude.
+  AI-CLAUDE-APPROVE function. Nothing is voided or deleted from Claude.
 - Database: `database/migrations/2026-12-19_bibo_db_claude_drafts.sql`.
 
 ## 1.0.0 (2026-12-15)
