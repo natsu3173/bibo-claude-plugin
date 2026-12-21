@@ -26,7 +26,7 @@ description: "Use when the person shares photos, scans or PDFs of receipts, offi
   BiBo's screens: a saved check payment is posted at once, a saved
   transfer is ready for delivery, and approving the last step posts the
   document. Say so before the person confirms. Nothing is voided, cancelled
-  or deleted from Claude. When a tool is not offered, the person does it on
+  or deleted from Claude; a draft is discarded only when the person asks. When a tool is not offered, the person does it on
   BiBo's screens.
 - Amounts are pesos and dates are Manila dates. Say which report and which
   period every figure comes from.
@@ -57,8 +57,8 @@ description: "Use when the person shares photos, scans or PDFs of receipts, offi
    approver). Ask the person to compare the amounts with the documents.
 6. **Saving.** The person saves with Save on the draft card. When the
    connection offers `save_prepared_records`, use it only after the person
-   says yes in this conversation (`confirmed_by_person` true). What is saved
-   is Pending for approval.
+   says yes in this conversation (`confirmed_by_person` true). These four
+   kinds are saved Pending for approval, never auto-approved from Claude.
 
 ## Tips
 

@@ -28,8 +28,8 @@ hold.
 
 Claude saves or approves only after you say yes in the conversation, and
 only when your company allows it. Claude never voids, cancels or deletes a
-record, and never approves a document you prepared. What saving and
-approving do is set out under
+record, never approves a document you prepared, and discards a draft only
+when you ask. What saving and approving do is set out under
 [What this plugin runs and sends](#what-this-plugin-runs-and-sends).
 
 ## Before you start
@@ -87,7 +87,8 @@ connector. The skills work with either address.
 
 - The plugin is made of instructions (the `skills` folder) and the address of
   the BiBo connector (`.mcp.json`): `https://biboadmin.com/api/mcp.php`. It runs no program on
-  your computer and fetches nothing else.
+  your computer and stores nothing there. Through that address, Claude sends
+  your requests to BiBo's server and gets the answers back.
 - Everything goes through the BiBo connector, with your sign-in. Each call
   is checked against your roles and business units and is written to your
   company's activity log in BiBo › Claude.

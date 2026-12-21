@@ -6,6 +6,20 @@ Changes to the BiBo connector itself (new reports, record kinds or rules)
 reach Claude as soon as the server is updated, without reinstalling. They are
 listed under the release that follows them.
 
+## 1.2.2 (2026-12-21)
+
+- Updated skills: `bibo-db-accounting`, `bibo-db-approvals`,
+  `bibo-db-bank-recon`, `bibo-db-books-check`, `bibo-db-dashboard`,
+  `bibo-db-inventory`, `bibo-db-inventory-requests`, `bibo-db-print-export`,
+  `bibo-db-reports`, `bibo-db-sales`, `bibo-db-scan-to-entry`,
+  `bibo-db-screens`, `bibo-db-switch-account` and `bibo-db-vouchers`.
+- Updated the plugin's README.
+- Drafts are discarded only when the person asks or agrees; a discarded draft
+  stays marked discarded and saved records are never touched.
+- Privacy policy and README: through the connector address Claude sends the
+  person's requests to BiBo's server, which reads, prepares, stores and logs
+  as described; the plugin itself stores nothing on the device.
+
 ## 1.2.1 (2026-12-21)
 
 - Updated skills: `bibo-db-accounting`, `bibo-db-approvals`,

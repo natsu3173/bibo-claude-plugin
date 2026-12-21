@@ -10,8 +10,10 @@ the BiBo User Agreement and Privacy Notice.
 ## What the plugin does on your device
 
 The plugin is made of written instructions (skills) and the address of the
-BiBo connector (`https://biboadmin.com/api/mcp.php`). It runs no program on your device, and
-it collects, stores and sends nothing by itself.
+BiBo connector (`https://biboadmin.com/api/mcp.php`). It runs no program on your device and
+stores nothing there. Through that address, Claude sends your requests to
+BiBo's server and receives the answers; the connector, below, is what
+reads, prepares, stores and logs.
 
 ## What the connector does
 
@@ -35,7 +37,8 @@ it collects, stores and sends nothing by itself.
   Approving works like Approve on the screen: a document is posted when the
   person's step is its last. It never voids, cancels or deletes a record,
   and never approves a document the person prepared. Prepared drafts are
-  kept in the company's own BiBo database.
+  kept in the company's own BiBo database; a draft is discarded only
+  when the person asks, and stays there marked discarded.
 - Pictures and PDFs of receipts or bills that the person shares are read by
   Claude. The connector receives only the values Claude read from them, not
   the files.

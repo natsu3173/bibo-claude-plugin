@@ -26,7 +26,7 @@ description: "Use when the person wants to sign out of BiBo, or to work as anoth
   BiBo's screens: a saved check payment is posted at once, a saved
   transfer is ready for delivery, and approving the last step posts the
   document. Say so before the person confirms. Nothing is voided, cancelled
-  or deleted from Claude. When a tool is not offered, the person does it on
+  or deleted from Claude; a draft is discarded only when the person asks. When a tool is not offered, the person does it on
   BiBo's screens.
 - Amounts are pesos and dates are Manila dates. Say which report and which
   period every figure comes from.

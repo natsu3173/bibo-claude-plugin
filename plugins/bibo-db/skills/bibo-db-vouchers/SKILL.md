@@ -26,7 +26,7 @@ description: "Use when the person wants BiBo accounting records prepared, e.g. \
   BiBo's screens: a saved check payment is posted at once, a saved
   transfer is ready for delivery, and approving the last step posts the
   document. Say so before the person confirms. Nothing is voided, cancelled
-  or deleted from Claude. When a tool is not offered, the person does it on
+  or deleted from Claude; a draft is discarded only when the person asks. When a tool is not offered, the person does it on
   BiBo's screens.
 - Amounts are pesos and dates are Manila dates. Say which report and which
   period every figure comes from.
@@ -63,8 +63,9 @@ description: "Use when the person wants BiBo accounting records prepared, e.g. \
      particulars.
 4. **Show the draft.** The answer is a draft: show each record, its
    problems and warnings. Rows with problems are not saved: fix the cause
-   and prepare those again, then discard the rows with problems with
-   `discard_prepared_records`.
+   and prepare those again. Discard rows (`discard_prepared_records`) only
+   when the person asks or agrees; a discarded draft is kept, marked
+   discarded, and a saved record is never touched.
 5. **Saving.** The person saves with Save on the draft card in BiBo (the
    chat, or BiBo › Claude › Drafts). When this connection offers
    `save_prepared_records`, call it only after the person says yes to these
