@@ -23,9 +23,10 @@ description: "Use when the person wants their BiBo figures analysed from every a
   prepare tools, and saved (save_prepared_records) or approved
   (approve_documents) only when the connection offers that tool and the
   person said yes in this conversation. Saved from Claude, vouchers and
-  requests wait for approval, but a check payment is posted at once and a
-  transfer is created already approved; approving the last step posts the
-  document. Say so before the person confirms. Nothing is voided, cancelled
+  requests wait for approval, but a check payment is posted at once.
+  Approving the last step posts a voucher, or hands a purchase request to
+  Accounting, where BiBo may make its voucher, which waits for its own
+  approval. Say so before the person confirms. Nothing is voided, cancelled
   or deleted from Claude; a draft is discarded only when the person asks.
   When a tool is not offered, the person does it on BiBo's screens.
 - Amounts are pesos and dates are Manila dates. Say which report and which

@@ -6,6 +6,19 @@ Changes to the BiBo connector itself (new reports, record kinds or rules)
 reach Claude as soon as the server is updated, without reinstalling. They are
 listed under the release that follows them.
 
+## 1.3.0 (2026-12-22)
+
+- Updated skills: `bibo-db-accounting`, `bibo-db-approvals`,
+  `bibo-db-bank-recon`, `bibo-db-books-check`, `bibo-db-dashboard`,
+  `bibo-db-inventory`, `bibo-db-print-export`, `bibo-db-reports`,
+  `bibo-db-sales`, `bibo-db-scan-to-entry`, `bibo-db-screens`,
+  `bibo-db-switch-account` and `bibo-db-vouchers`.
+- Removed skill: `bibo-db-inventory-requests`.
+- Updated the plugin's description and links and the plugin's README.
+- The BiBo connector changed in Approvals, Prepared records, Screens and
+  dashboards and Connection, sign-in and limits. Claude gets these changes
+  from the server, without reinstalling.
+
 ## 1.2.3 (2026-12-22)
 
 - Updated skills: `bibo-db-accounting`, `bibo-db-approvals`,

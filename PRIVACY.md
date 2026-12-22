@@ -19,7 +19,8 @@ reads, prepares, stores and logs.
 
 - It works only after a person in a company that uses BiBo, signed in to
   BiBo, approves the connection and confirms it with their BiBo
-  password. Claude then works as that person, in that company.
+  password or, where their company signs in with Google, their Google
+  account. Claude then works as that person, in that company.
 - It works only while a super admin of that company has switched Claude on,
   and only for people who hold the AI-CLAUDE-CONNECTOR function or are super
   admins.
@@ -35,12 +36,13 @@ reads, prepares, stores and logs.
   it. It saves a record or approves a document only when the company has
   turned that on, the person holds the BiBo function for it, and the
   person confirmed it. Saved from Claude, vouchers and requests wait for
-  approval, a check payment is recorded and posted at once against its
-  posted voucher, and a transfer is created already approved, ready for
-  delivery; saving sends BiBo's usual approval e-mails. Approving (or
-  rejecting with the person's reason, where the screen offers it) works like
-  the screen's own button: a document is posted when the person's approval
-  is its last step. It never voids, cancels or deletes a record, and never
+  approval, and a check payment is recorded and posted at once against its
+  posted voucher; saving sends BiBo's usual approval e-mails. Approving
+  (or rejecting with the person's reason, where the screen offers it) works
+  like the screen's own button: a voucher is posted when the person's
+  approval is its last step, and a purchase request then goes to
+  Accounting, where BiBo may make its voucher, which waits for its own
+  approval. It never voids, cancels or deletes a record, and never
   decides a document the person prepared. Prepared drafts are
   kept in the company's own BiBo database; a draft is discarded only
   when the person asks, and stays there marked discarded.

@@ -1,6 +1,6 @@
 ---
 name: bibo-db-inventory
-description: "Use for BiBo inventory questions, e.g. \"what is low on stock\", \"what should we reorder for next week\", \"stock on hand at the commissary\", \"inventory value at cost by store\", \"which items are not moving\", \"days of cover per item\", \"count variance last month\" or \"a restocking plan with a 10% buffer\". It runs BiBo's read-only inventory report and restocking plan for the person's business units and explains them; spoilage, consumption and transfer requests can be prepared as drafts, while purchase requests, receiving and counts stay on BiBo's screens."
+description: "Use for BiBo inventory questions, e.g. \"what is low on stock\", \"what should we reorder for next week\", \"stock on hand at the commissary\", \"inventory value at cost by store\", \"which items are not moving\", \"days of cover per item\", \"count variance last month\" or \"a restocking plan with a 10% buffer\". It runs BiBo's read-only inventory report and restocking plan for the person's business units and explains them, and reads the Inventory and Purchase Requests screens; buying, receiving, moving and counting stock stay on BiBo's screens."
 ---
 
 # Inventory in BiBo
@@ -23,9 +23,10 @@ description: "Use for BiBo inventory questions, e.g. \"what is low on stock\", \
   prepare tools, and saved (save_prepared_records) or approved
   (approve_documents) only when the connection offers that tool and the
   person said yes in this conversation. Saved from Claude, vouchers and
-  requests wait for approval, but a check payment is posted at once and a
-  transfer is created already approved; approving the last step posts the
-  document. Say so before the person confirms. Nothing is voided, cancelled
+  requests wait for approval, but a check payment is posted at once.
+  Approving the last step posts a voucher, or hands a purchase request to
+  Accounting, where BiBo may make its voucher, which waits for its own
+  approval. Say so before the person confirms. Nothing is voided, cancelled
   or deleted from Claude; a draft is discarded only when the person asks.
   When a tool is not offered, the person does it on BiBo's screens.
 - Amounts are pesos and dates are Manila dates. Say which report and which
@@ -64,9 +65,18 @@ description: "Use for BiBo inventory questions, e.g. \"what is low on stock\", \
 
 - Quantities are in each item's unit in BiBo. When the person uses
   another unit, ask; never convert silently.
-- A restocking plan is a suggestion. Spoilage, consumption and transfer
-  requests can be prepared as drafts (see bibo-db-inventory-requests).
-  Purchase requests, receiving, production and the physical count are done
-  on BiBo's inventory screens by a person; say where to do them.
+- A restocking plan is a suggestion. Asking for a purchase is done on
+  BiBo's Purchase Requests screen; receiving, moving, adjusting and
+  counting stock on its Inventory screen. A person does them there; say
+  where to do them. A purchase request waiting at the person's step can be
+  approved from Claude (see bibo-db-approvals).
 - Inventory value here is at cost. For how it shows in the books, run the
   balance sheet (bibo-db-reports) and say where the two differ.
+- A company that keeps its stock in BiBo Inventory (the Inventory
+  screen, with its own stock, reorder and equipment pages) is read with
+  `read_dashboard` `inventory` (see bibo-db-screens). The report tools
+  above read the stock ledger that POS sales and the older inventory
+  records write. When one answers with nothing, try the other.
+- Accounting purchase requests (what was asked for, approved, paid out and
+  received into stock) are read with `read_dashboard` `purchase_requests`.
+  They are made and approved on BiBo's Purchase Requests screen.

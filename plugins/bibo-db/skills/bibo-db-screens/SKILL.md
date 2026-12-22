@@ -1,6 +1,6 @@
 ---
 name: bibo-db-screens
-description: "Use when the person asks about what an BiBo screen lists or a module dashboard shows, e.g. \"which disbursements are still outstanding\", \"show this month's expense requests\", \"what's in the sales queue\", \"pending spoilage requests at the commissary\", \"open cash drawers\", \"production runs this week\", \"deposits not yet made\" or \"the cashiering report for yesterday\". It reads the records of every Accounting, Sales and Inventory screen and dashboard the person can open, for their own business units, one page at a time, and groups them by status, unit, month, party or type. Read-only."
+description: "Use when the person asks what an BiBo screen lists or a dashboard shows, e.g. \"which disbursements are still outstanding\", \"this month's expense requests\", \"open cash drawers\", \"which customers are over 60 days\", \"what we owe suppliers past due\", \"purchase requests waiting for approval\", \"what to reorder\" or \"open quotations\". It reads every Accounting, Sales and Dashboard screen the person can open (aging, purchase requests, inventory and equipment included), for their own business units, one page at a time, and groups them by status, unit, month, party or type. Read-only."
 ---
 
 # BiBo screens and dashboards
@@ -23,9 +23,10 @@ description: "Use when the person asks about what an BiBo screen lists or a modu
   prepare tools, and saved (save_prepared_records) or approved
   (approve_documents) only when the connection offers that tool and the
   person said yes in this conversation. Saved from Claude, vouchers and
-  requests wait for approval, but a check payment is posted at once and a
-  transfer is created already approved; approving the last step posts the
-  document. Say so before the person confirms. Nothing is voided, cancelled
+  requests wait for approval, but a check payment is posted at once.
+  Approving the last step posts a voucher, or hands a purchase request to
+  Accounting, where BiBo may make its voucher, which waits for its own
+  approval. Say so before the person confirms. Nothing is voided, cancelled
   or deleted from Claude; a draft is discarded only when the person asks.
   When a tool is not offered, the person does it on BiBo's screens.
 - Amounts are pesos and dates are Manila dates. Say which report and which
@@ -35,7 +36,8 @@ description: "Use when the person asks about what an BiBo screen lists or a modu
 ## Steps
 
 1. **Find the screen.** Call `list_bibo_screens` (with `module`
-   accounting, sales, inventory or dashboards when the person names one).
+   accounting, sales or dashboards when the person names one; Purchase
+   Requests and Inventory are dashboards).
    It lists only the screens and dashboards this person can open. Each
    entry gives the screen's id, its route in BiBo, its default period,
    its statuses and the ways it can be grouped.
@@ -53,17 +55,32 @@ description: "Use when the person asks about what an BiBo screen lists or a modu
 4. **Dashboards.** Call `read_dashboard` with `dashboard` and a `view`
    from `list_bibo_screens`. The ledger report's statement view needs
    `slcode`. Some dashboards answer with the report tool that gives the
-   same figures exactly (the P&L, balance sheet and inventory usage).
+   same figures exactly (the P&L and balance sheet).
    Use that tool then (see bibo-db-reports).
+5. **Aging, purchase requests, quotations and inventory.** These
+   dashboards read the screen itself, as the person sees it:
+   - `ap_aging` (view `suppliers` or `buckets`) and `ar_aging` (`customers`
+     or `buckets`): balances by age from the due date, as of the
+     `period` end (today when left out);
+   - `sales_on_credit_aging`, `billing_aging` and
+     `service_revenue_open_billings`: customers' open balances in each
+     sales module;
+   - `quotations`, with `status` all, open, expired or one status;
+   - `purchase_requests` (view `requests` or `by_status`): the person's
+     own requests and those they process or approve, how each is paid
+     out (disbursement, petty cash or journal voucher) and its
+     liquidation;
+   - `inventory` (view `stock`, `reorder` or `equipment`), with `status`
+     an item kind (PRODUCT, SUPPLY or ASSET).
+   Aging, quotations and inventory read one business unit or all of the
+   person's: pass one code in `businessUnits`, or none.
 
 ## Good to know
 
 - Customers appear by name only, staff and cashiers by pseudonym, and
   bank account numbers are masked, as the connector's privacy rules say.
-- Spoilage and consumption requests: people who do not review them see
-  only the requests they made, as on the screen.
 - Each answer's notices say where it differs from the screen, for example
   a status the screen refreshes on opening. Pass those on.
 - To act on what you read, use the other skills: drafts with
-  bibo-db-vouchers or bibo-db-inventory-requests, approvals with
+  bibo-db-vouchers, approvals with
   bibo-db-approvals, files with bibo-db-print-export.

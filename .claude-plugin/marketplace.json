@@ -12,7 +12,7 @@
     {
       "name": "bibo-db",
       "source": "./plugins/bibo-db",
-      "description": "BiBo skills for Claude through your company's BiBo connector: reports, screens and dashboards for your own business units, ledger analysis, books checks and bank reconciliation, vouchers, petty cash, journal vouchers, expense and inventory requests prepared as drafts (also from receipt photos), approvals, and PDF, Excel or CSV files. Claude saves, approves or rejects only after your yes, and never voids or deletes a record.",
+      "description": "BiBo skills for Claude through your company's BiBo connector: reports, screens and dashboards for your own business units, ledger analysis, books checks and bank reconciliation, vouchers, petty cash, journal vouchers and expense requests prepared as drafts (also from receipt photos), approvals (purchase requests too), and PDF, Excel or CSV files. Claude saves, approves or rejects only after your yes, and never voids or deletes a record.",
       "category": "productivity",
       "keywords": [
         "bibo-db",

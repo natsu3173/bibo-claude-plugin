@@ -23,9 +23,10 @@ description: "Use when the person wants to sign out of BiBo, or to work as anoth
   prepare tools, and saved (save_prepared_records) or approved
   (approve_documents) only when the connection offers that tool and the
   person said yes in this conversation. Saved from Claude, vouchers and
-  requests wait for approval, but a check payment is posted at once and a
-  transfer is created already approved; approving the last step posts the
-  document. Say so before the person confirms. Nothing is voided, cancelled
+  requests wait for approval, but a check payment is posted at once.
+  Approving the last step posts a voucher, or hands a purchase request to
+  Accounting, where BiBo may make its voucher, which waits for its own
+  approval. Say so before the person confirms. Nothing is voided, cancelled
   or deleted from Claude; a draft is discarded only when the person asks.
   When a tool is not offered, the person does it on BiBo's screens.
 - Amounts are pesos and dates are Manila dates. Say which report and which
@@ -64,14 +65,15 @@ person or in the other company. Nothing in the books changes either way.
      and sign in as the other person. In Claude: Settings › Connectors, then
      Connect (or Reconnect) beside BiBo. BiBo's approval page opens;
      they check the company and account it names and approve with their
-     password.
+     password (or Google).
    - **Another company on the shared server.** In the browser, sign out of
      BiBo and sign in with the other company's code and their account
      there. In Claude: Settings › Connectors, then Connect (or Reconnect)
-     beside BiBo, and approve with their password: the connection now
-     belongs to the other company. To keep both companies side by side, add
-     the same address again as a custom connector under a name that says
-     which company, and approve each while signed in to its company.
+     beside BiBo, and approve with their password (or Google): the
+     connection now belongs to the other company. To keep both companies
+     side by side, add the same address again as a custom connector under a
+     name that says which company, and approve each while signed in to its
+     company.
    - **Another company on its own server.** Sign out of BiBo, sign in
      with the other company's code, open BiBo › Claude there and copy
      that company's connector address. In Claude: Settings › Connectors ›
@@ -91,8 +93,10 @@ person or in the other company. Nothing in the books changes either way.
   ADMIN in its company, and a super admin must have switched Claude on for
   that company in BiBo › Claude. When something is missing, the approval
   page says what.
-- Approving asks for the person's BiBo password again. After five wrong
-  tries the request is refused and they start again from Claude.
+- Approving asks for the person's BiBo password again or, where the
+  company signs in with Google, their Google account (the one with the
+  same e-mail address). After five wrong passwords the request is refused
+  and they start again from Claude.
 - BiBo never says from here whether a company or an account exists. The
   sign-in page and the approval page decide.
 - Ending other people's connections stays with a super admin in BiBo ›

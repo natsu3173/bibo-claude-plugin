@@ -15,16 +15,20 @@ hold.
   month, store or status, compared with earlier periods, and a books check
   that finds what is wrong and gives the correcting journal lines.
 - **Screens.** The records of every BiBo screen you can open: Accounting,
-  Sales, Inventory and the dashboards, with their sub-screens.
+  Sales and the dashboards (Purchase Requests and Inventory among them),
+  with their sub-screens.
 - **Vouchers and requests as drafts.** Disbursement vouchers, check payments,
-  petty cash, journal vouchers, expense requests, and spoilage, consumption
-  and transfer requests, also read from photos of receipts and bills.
+  petty cash, journal vouchers and expense requests, also read from photos
+  of receipts and bills.
 - **Bank reconciliation.** Your bank statement matched with the books, with
   the adjusting entries prepared as drafts.
 - **Approvals.** What is waiting for your approval, and approving your own
   step (or rejecting it with your reason, where the screen offers that)
-  after you confirm each document, when your company allows it. As with
-  Approve on the screen, the last approval step posts the document.
+  after you confirm each document, when your company allows it, purchase
+  requests included. As with Approve on the screen, the last approval step
+  posts a voucher, or hands a purchase request to Accounting; where its
+  business unit turns on automatic processing, BiBo then makes its
+  voucher, which waits for its own approval.
 - **Print and download.** Any report as PDF, Excel or CSV.
 
 Claude saves, approves or rejects only after you say yes in the
@@ -44,9 +48,10 @@ when you ask. What saving and approving do is set out under
 ## Install
 
 **Claude (web, desktop and Cowork).** Once BiBo is listed in Claude's
-directory, search for BiBo under Connectors or Plugins. You can also go to
-Customize › Plugins › Add › Add marketplace, enter `natsu3173/bibo-claude-plugin`, and install
-**bibo-db**.
+directory, search for BiBo under Connectors or Plugins. You can also choose
+Plugins in the sidebar, then Add › Add marketplace › Add from a repository.
+Enter `natsu3173/bibo-claude-plugin` in URL, leave **Sync automatically** on so that each new
+version reaches you, choose **Sync**, and install **bibo-db**.
 
 **Claude Code.**
 
@@ -58,8 +63,9 @@ Customize › Plugins › Add › Add marketplace, enter `natsu3173/bibo-claude-
 The plugin adds the BiBo connector, `https://biboadmin.com/api/mcp.php`. The first time Claude
 uses BiBo, it opens BiBo's approval page. Sign in with your company
 code and your own account, check the company and account it names, enter
-your BiBo password and approve. Claude now works as you, in that company.
-To sign out, or to switch to another company or person, ask Claude "sign me
+your BiBo password and approve (or, where your company signs in with
+Google, approve with Continue with Google). Claude now works as you, in
+that company. To sign out, or to switch to another company or person, ask Claude "sign me
 out of BiBo" (skill `bibo-db-switch-account`).
 
 **Company on its own BiBo server.** If your company does not sign in on the
@@ -75,12 +81,11 @@ connector. The skills work with either address.
 - `bibo-db-books-check`: Use when the person wants the BiBo books checked.
 - `bibo-db-dashboard`: Use when the person wants their BiBo figures analysed from every angle or turned into a dashboard.
 - `bibo-db-inventory`: Use for BiBo inventory questions.
-- `bibo-db-inventory-requests`: Use when the person wants BiBo inventory requests prepared.
 - `bibo-db-print-export`: Use when the person wants an BiBo report printed, saved as PDF or downloaded as Excel or CSV.
 - `bibo-db-reports`: Use when the person asks about figures in BiBo.
 - `bibo-db-sales`: Use for BiBo sales and POS questions.
 - `bibo-db-scan-to-entry`: Use when the person shares photos, scans or PDFs of receipts, official receipts, sales invoices, supplier bills or other documents and wants them entered in BiBo.
-- `bibo-db-screens`: Use when the person asks about what an BiBo screen lists or a module dashboard shows.
+- `bibo-db-screens`: Use when the person asks what an BiBo screen lists or a dashboard shows.
 - `bibo-db-switch-account`: Use when the person wants to sign out of BiBo, or to work as another company or another person.
 - `bibo-db-vouchers`: Use when the person wants BiBo accounting records prepared.
 
@@ -103,14 +108,14 @@ connector. The skills work with either address.
   BiBo, or when you confirm in Claude and your company allows saving from
   Claude. Pressing Save in BiBo saves it as the screen does (approved at
   once if you hold AUTO-APPROVE). Saved from Claude, vouchers and requests
-  wait for approval; a check payment is recorded and posted at once against
-  its posted voucher; and a transfer is created already approved, ready for
-  delivery. Saving sends BiBo's usual approval e-mails.
+  wait for approval, and a check payment is recorded and posted at once
+  against its posted voucher. Saving sends BiBo's usual approval e-mails.
 - Approving from Claude, when your company allows it, works like Approve on
   BiBo's screen: you approve your own step (or reject it with your reason,
-  where the screen offers that) after you confirm each document, and a
-  document is posted when yours is its last approval step. Claude never
-  decides a document you prepared.
+  where the screen offers that) after you confirm each document. A voucher
+  is posted when yours is its last approval step; a purchase request then
+  goes to Accounting, where BiBo may make its voucher, which waits for
+  its own approval. Claude never decides a document you prepared.
 - Voiding, cancelling and deleting records stay on BiBo's screens.
 - When your company turns on Documents from Claude, the PDF reports and
   slides Claude makes are kept in BiBo › Claude › Documents, and the
