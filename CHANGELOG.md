@@ -6,6 +6,13 @@ Changes to the BiBo connector itself (new reports, record kinds or rules)
 reach Claude as soon as the server is updated, without reinstalling. They are
 listed under the release that follows them.
 
+## 1.4.1 (2026-12-23)
+
+- Updated the plugin's README.
+- The BiBo connector changed in Documents (PDF and slides) and Connection,
+  sign-in and limits. Claude gets these changes from the server, without
+  reinstalling.
+
 ## 1.4.0 (2026-12-23)
 
 - New skill `bibo-db-roles-access`: use when the person asks who can use what

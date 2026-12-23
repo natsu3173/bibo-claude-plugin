@@ -54,7 +54,14 @@ when you ask. What saving and approving do is set out under
 directory, search for BiBo under Connectors or Plugins. You can also choose
 Plugins in the sidebar, then Add › Add marketplace › Add from a repository.
 Enter `natsu3173/bibo-claude-plugin` in URL, leave **Sync automatically** on so that each new
-version reaches you, choose **Sync**, and install **bibo-db**.
+version reaches you, and choose **Sync**. Then:
+
+1. In Plugins, choose the **Skills** tab and search for **BiBo**. Open
+   the one that says **Connector & skills · By you**, and choose **Add**. A
+   BiBo marked **Community** is the connector without the skills.
+2. On its page, under Connectors, choose **Connect**. The **Add custom
+   connector** window is filled in already: change nothing and choose **Add**.
+3. Approve on BiBo's page, as described below.
 
 **Claude Code.**
 
