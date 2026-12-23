@@ -1,6 +1,6 @@
 # Privacy policy: BiBo for Claude
 
-Last updated: December 21, 2026
+Last updated: December 23, 2026
 
 This policy covers the BiBo connector for Claude and the BiBo plugin for
 Claude (`bibo-db`, with the `bibo-db-*` skills). Both are provided by
@@ -32,6 +32,12 @@ reads, prepares, stores and logs.
   left out of the text of records. In sales figures and screens, cashiers
   and staff are shown under pseudonyms; a document waiting for the person's
   approval shows who it is for (for example the employee asking for leave).
+- It answers questions about roles and access: which screens a person may
+  open, their roles, business units and approver steps. Everyone may ask
+  about themselves. Only a super admin or a user role administrator, who
+  sees the same in BiBo, may ask about other people, who are then shown
+  by name, account ID and account status, without contact details. It never
+  gives or removes a role.
 - It reads, and prepares records as drafts only while the company allows
   it. It saves a record or approves a document only when the company has
   turned that on, the person holds the BiBo function for it, and the

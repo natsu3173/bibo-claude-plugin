@@ -6,6 +6,18 @@ Changes to the BiBo connector itself (new reports, record kinds or rules)
 reach Claude as soon as the server is updated, without reinstalling. They are
 listed under the release that follows them.
 
+## 1.4.0 (2026-12-23)
+
+- New skill `bibo-db-roles-access`: use when the person asks who can use what
+  in BiBo, or why something is not available.
+- Updated the plugin's README.
+- The BiBo connector changed in Approvals, Bank reconciliation, Documents (PDF
+  and slides), Prepared records, Reports, Roles and access, Screens and
+  dashboards and Connection, sign-in and limits. Claude gets these changes
+  from the server, without reinstalling.
+- Bank reconciliation from Claude now needs the ACCTG-ADMIN role, as the
+  Accounting page does.
+
 ## 1.3.0 (2026-12-22)
 
 - Updated skills: `bibo-db-accounting`, `bibo-db-approvals`,

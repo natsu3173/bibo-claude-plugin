@@ -29,6 +29,9 @@ hold.
   posts a voucher, or hands a purchase request to Accounting; where its
   business unit turns on automatic processing, BiBo then makes its
   voucher, which waits for its own approval.
+- **Roles and access.** What your roles open, and why a screen is not
+  available. A super admin or user role administrator can ask the same about
+  other people. Claude only answers; it never gives or removes a role.
 - **Print and download.** Any report as PDF, Excel or CSV.
 
 Claude saves, approves or rejects only after you say yes in the
@@ -83,6 +86,7 @@ connector. The skills work with either address.
 - `bibo-db-inventory`: Use for BiBo inventory questions.
 - `bibo-db-print-export`: Use when the person wants an BiBo report printed, saved as PDF or downloaded as Excel or CSV.
 - `bibo-db-reports`: Use when the person asks about figures in BiBo.
+- `bibo-db-roles-access`: Use when the person asks who can use what in BiBo, or why something is not available.
 - `bibo-db-sales`: Use for BiBo sales and POS questions.
 - `bibo-db-scan-to-entry`: Use when the person shares photos, scans or PDFs of receipts, official receipts, sales invoices, supplier bills or other documents and wants them entered in BiBo.
 - `bibo-db-screens`: Use when the person asks what an BiBo screen lists or a dashboard shows.
@@ -102,7 +106,8 @@ connector. The skills work with either address.
   numbers are also left out of the text of records. In sales figures and
   screens, cashiers and staff are shown under pseudonyms; a document waiting
   for your approval shows who it is for, such as the employee asking for
-  leave.
+  leave. Questions about other people's roles are answered only for a super
+  admin or a user role administrator, with names and no contact details.
 - Records are prepared as drafts first, and drafts are kept in your
   company's BiBo database. A draft is saved only when you press Save in
   BiBo, or when you confirm in Claude and your company allows saving from
