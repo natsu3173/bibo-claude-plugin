@@ -6,6 +6,20 @@ Changes to the BiBo connector itself (new reports, record kinds or rules)
 reach Claude as soon as the server is updated, without reinstalling. They are
 listed under the release that follows them.
 
+## 1.4.2 (2026-12-24)
+
+- Updated skills: `bibo-db-dashboard`, `bibo-db-inventory`, `bibo-db-reports`
+  and `bibo-db-screens`.
+- The BiBo connector changed in Documents (PDF and slides), Screens and
+  dashboards and Connection, sign-in and limits. Claude gets these changes
+  from the server, without reinstalling.
+- `bibo-db-inventory` now starts from BiBo's Inventory screen: today's store
+  orders and what a commissary has to make, late deliveries, goods to receive,
+  returns, documents, movement, restocking and billing, besides stock, reorder
+  and equipment. It uses the views your connection offers; the new ones answer
+  once BiBo's server has the connector update.
+- Dashboards use BiBo's orange instead of the former green.
+
 ## 1.4.1 (2026-12-23)
 
 - Updated the plugin's README.

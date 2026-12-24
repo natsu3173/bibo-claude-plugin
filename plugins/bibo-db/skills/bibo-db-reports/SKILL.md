@@ -53,8 +53,11 @@ description: "Use when the person asks about figures in BiBo, e.g. \"how did we 
      `run_sales_analysis` (ratios, drivers and signals for a written brief),
      `run_pos_report` (register views such as daily sales, hourly sales,
      sales per item and voids).
-   - Stock: `run_inventory_report` (on hand, value at cost, movement, days
-     of cover), `run_inventory_restocking` (what to reorder).
+   - Stock: `read_dashboard` `inventory` for what the Inventory screen
+     shows (stock now, what to reorder, today's orders and deliveries,
+     returns, movement); `run_inventory_report` for turnover, days of cover
+     and trends, `run_inventory_restocking` for a what-if order. More in
+     bibo-db-inventory.
    - Not sure: `list_available_reports` lists what this connection runs,
      what each takes and any notice about it.
 4. **Explain.** Lead with the answer, then the few figures that support it.

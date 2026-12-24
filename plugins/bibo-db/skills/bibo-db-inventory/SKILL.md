@@ -1,6 +1,6 @@
 ---
 name: bibo-db-inventory
-description: "Use for BiBo inventory questions, e.g. \"what is low on stock\", \"what should we reorder for next week\", \"stock on hand at the commissary\", \"inventory value at cost by store\", \"which items are not moving\", \"days of cover per item\", \"count variance last month\" or \"a restocking plan with a 10% buffer\". It runs BiBo's read-only inventory report and restocking plan for the person's business units and explains them, and reads the Inventory and Purchase Requests screens; buying, receiving, moving and counting stock stay on BiBo's screens."
+description: "Use for BiBo inventory questions, e.g. \"what is low on stock\", \"what should we reorder\", \"which stores have not ordered yet\", \"what does the commissary have to make today\", \"which deliveries were not received\", \"what came back or was thrown away\", \"stock on hand at the commissary\", \"which items are not moving\", \"stock movement last month\" or \"deliveries not billed yet\". It reads the stock, orders, deliveries, returns, reports and billing of BiBo's Inventory screen, and its stock reports, for the person's business units, and explains them. Read-only: ordering, receiving, moving, counting, returning and billing stock stay on BiBo's screens."
 ---
 
 # Inventory in BiBo
@@ -39,44 +39,67 @@ description: "Use for BiBo inventory questions, e.g. \"what is low on stock\", \
    a store, product, category or brand named in words, call
    `get_dimension_values` for the code. Leave the store codes out to cover
    every unit the person holds.
-2. **Stock.** `run_inventory_report` with:
-   - `measures`: what to show, e.g. on hand, value at cost, turnover, days
-     of cover, reorder gap, variance against the count, or qty in, qty out
-     and net movement. The tool lists the ones this connection offers.
-   - `dimensions`: store, product, category, brand, or day, week or month
-     for movement over time.
-   - `filters`: `storeCodes`, `productCodes`, `categoryCodes`, and
-     `riskOnly` for items at risk only. BiBo does not link items to
-     suppliers, so there is no supplier view of stock.
-3. **What to reorder.** `run_inventory_restocking` with:
-   - `scenario`: balanced (the default), par level (from BiBo's par
-     levels), average daily (from recent use) or as is;
-   - `restockDays`: how many days the order should cover;
-   - `bufferPct`: extra stock as a percentage, when the person asks;
-   - `filters`: store, product or category codes, and `orderOnly` to list
-     only the items to order.
-4. **Explain.** Lead with what needs action (items out or about to run out,
-   then the biggest gaps), then the figures behind it. Give the report,
-   stores and period for every figure.
+2. **Start with the Inventory screen.** Call `read_dashboard` with
+   `dashboard` `inventory` and the `view` that answers the question. Call
+   `list_bibo_screens` first: its `inventory` entry names the views this
+   connection offers, their `status` words and which take a `period`. Use
+   only those.
+
+   | The question | View |
+   |---|---|
+   | What is on hand, and what is low | `stock` (`status` Low) |
+   | What to reorder, and where from | `reorder` (`status` Order now or Soon) |
+   | One store's order for today, or what a commissary has to make | `today`, with that unit's code |
+   | Which stores ordered, which deliveries are late, who sent no sales | `stores_today` |
+   | How each commissary's day stands | `commissaries_today` |
+   | Goods bought and paid for but not received yet | `to_receive` |
+   | What was sent back, and who still has to answer | `returns` |
+   | Receipts, transfers, counts, spoilage, production | `documents`, with a type or status |
+   | Did stores get what they ordered | `restocking` (per store), `restocking_items` (per item) |
+   | Opening to closing stock, and what is missing against sales | `movement` |
+   | What each commissary sent each store, at cost | `deliveries` |
+   | Deliveries to bill, and the bills made for them | `to_bill`, `bills` |
+   | Equipment, its book value and depreciation | `equipment` |
+
+   Pass one code in `businessUnits`, or none for all of the person's units.
+   The two billing views need a billing role in BiBo.
+3. **Go wider with the stock reports.** The Inventory screen has no
+   turnover, trend or what-if order. For those, use:
+   - `run_inventory_report`: `measures` such as on hand, value at cost,
+     turnover, days of cover, reorder gap, variance against the count, or
+     qty in, qty out and net movement; `dimensions` store, product,
+     category, brand, or day, week or month; `filters` `storeCodes`,
+     `productCodes`, `categoryCodes` and `riskOnly`. BiBo does not link
+     items to suppliers, so there is no supplier view of stock.
+   - `run_inventory_restocking`: `scenario` balanced (the default), par
+     level, average daily or as is; `restockDays` to cover; `bufferPct` for
+     extra stock; `filters` with `orderOnly` for only the items to order.
+4. **Explain.** Lead with what needs action (late deliveries, stores with no
+   order, items out or about to run out), then the figures behind it. Give
+   the view or report, the stores and the period for every figure.
 5. **Long lists.** When the answer says its rows were cut, narrow by store
-   or category and run again, or say the list was cut.
+   or `status` and run again, or say the list was cut.
 
 ## Inventory tips
 
+- `stock` is what the books say: sales on the POS come off it only at the
+  next count. What is left in `today`, and on hand in `reorder` for a store
+  with a commissary, are estimates that take sales off. Say which one you
+  are quoting, and never mix them.
+- The stock reports read another record: the stock ledger that POS sales
+  and the older inventory records write. A company that keeps its stock in
+  the Inventory screen is answered by `read_dashboard`. When one answers
+  with nothing, try the other; when both answer and differ, say so.
+- "Made here" in `reorder` means the commissary makes the item itself.
+  Nothing has to be bought for it; its ingredients are listed on their own.
 - Quantities are in each item's unit in BiBo. When the person uses
   another unit, ask; never convert silently.
-- A restocking plan is a suggestion. Asking for a purchase is done on
-  BiBo's Purchase Requests screen; receiving, moving, adjusting and
-  counting stock on its Inventory screen. A person does them there; say
-  where to do them. A purchase request waiting at the person's step can be
-  approved from Claude (see bibo-db-approvals).
+- A suggested quantity is a suggestion. Ordering, making, sending,
+  receiving, returning, counting and billing are done by a person on
+  BiBo's Inventory screen, and asking for a purchase on Purchase
+  Requests; say where to do them. A purchase request waiting at the
+  person's step can be approved from Claude (see bibo-db-approvals).
 - Inventory value here is at cost. For how it shows in the books, run the
   balance sheet (bibo-db-reports) and say where the two differ.
-- A company that keeps its stock in BiBo Inventory (the Inventory
-  screen, with its own stock, reorder and equipment pages) is read with
-  `read_dashboard` `inventory` (see bibo-db-screens). The report tools
-  above read the stock ledger that POS sales and the older inventory
-  records write. When one answers with nothing, try the other.
-- Accounting purchase requests (what was asked for, approved, paid out and
-  received into stock) are read with `read_dashboard` `purchase_requests`.
-  They are made and approved on BiBo's Purchase Requests screen.
+- Purchase requests (what was asked for, approved, paid out and received
+  into stock) are read with `read_dashboard` `purchase_requests`.

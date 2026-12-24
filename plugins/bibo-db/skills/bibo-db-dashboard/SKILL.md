@@ -50,8 +50,10 @@ description: "Use when the person wants their BiBo figures analysed from every a
      `comparisonPeriod` for the change. `run_sales_analysis` for growth,
      store performance, product mix, payments, dayparts, discounts and
      voids. `run_pos_report` for a register view.
-   - Inventory: `run_inventory_report` (on hand, value at cost, days of
-     cover, reorder gap by store and product) and
+   - Inventory: `read_dashboard` `inventory` (views such as `stock`,
+     `reorder`, `stores_today`, `restocking` and `movement`; see
+     bibo-db-inventory), `run_inventory_report` (value at cost, turnover,
+     days of cover, reorder gap by store and product) and
      `run_inventory_restocking` (what to order, balanced scenario unless the
      person says otherwise).
    - Financials: `run_profit_and_loss` per business unit,
@@ -84,9 +86,9 @@ description: "Use when the person wants their BiBo figures analysed from every a
    dashboard, report or deck using only figures from the tool results.
    - Name the report, the business units and the period under every chart
      and table.
-   - Use BiBo's colours: #0f8a3a for the main series, #169b43 for the
-     second, #8edb9c for the third, #0e0f14 for headers and text, and
-     #dcf0e0 for soft backgrounds.
+   - Use BiBo's colours: #f44705 for the main series, #ff7a3d for the
+     second, #ffb48f for the third, #0e0f14 for headers and text, and
+     #fef0eb for soft backgrounds.
    - Show amounts in pesos. Keep each report's own labels.
    - Never fill a gap with an estimate. Mark a list as cut when it was.
 7. **Drill down.** To explain a tile, call `drill_down` with the report's

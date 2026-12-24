@@ -1,6 +1,6 @@
 ---
 name: bibo-db-screens
-description: "Use when the person asks what an BiBo screen lists or a dashboard shows, e.g. \"which disbursements are still outstanding\", \"this month's expense requests\", \"open cash drawers\", \"which customers are over 60 days\", \"what we owe suppliers past due\", \"purchase requests waiting for approval\", \"what to reorder\" or \"open quotations\". It reads every Accounting, Sales and Dashboard screen the person can open (aging, purchase requests, inventory and equipment included), for their own business units, one page at a time, and groups them by status, unit, month, party or type. Read-only."
+description: "Use when the person asks what an BiBo screen lists or a dashboard shows, e.g. \"which disbursements are still outstanding\", \"this month's expense requests\", \"open cash drawers\", \"which customers are over 60 days\", \"what we owe suppliers past due\", \"purchase requests waiting for approval\", \"which stores have not ordered\" or \"open quotations\". It reads every Accounting, Sales and Dashboard screen the person can open (aging, purchase requests, inventory and equipment included), for their own business units, one page at a time, and groups them by status, unit, month, party or type. Read-only."
 ---
 
 # BiBo screens and dashboards
@@ -70,8 +70,11 @@ description: "Use when the person asks what an BiBo screen lists or a dashboard 
      own requests and those they process or approve, how each is paid
      out (disbursement, petty cash or journal voucher) and its
      liquidation;
-   - `inventory` (view `stock`, `reorder` or `equipment`), with `status`
-     an item kind (PRODUCT, SUPPLY or ASSET).
+   - `inventory`: the views of the Inventory screen this connection offers,
+     such as `stock`, `reorder`, `stores_today`, `returns`, `documents`,
+     `movement` and `to_bill`. `list_bibo_screens` names them and
+     what `status` and `period` do in each; which view answers which
+     question is in bibo-db-inventory.
    Aging, quotations and inventory read one business unit or all of the
    person's: pass one code in `businessUnits`, or none.
 
