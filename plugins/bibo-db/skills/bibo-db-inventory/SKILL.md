@@ -69,10 +69,11 @@ description: "Use for BiBo inventory questions, e.g. \"what is low on stock\", \
      turnover, days of cover, reorder gap, variance against the count, or
      qty in, qty out and net movement; `dimensions` store, product,
      category, brand, or day, week or month; `filters` `storeCodes`,
-     `productCodes`, `categoryCodes` and `riskOnly`. BiBo does not link
+     `productCodes`, `categoryCodes` and `riskOnly`. The reorder gap needs
+     both the store and product dimensions. BiBo does not link
      items to suppliers, so there is no supplier view of stock.
    - `run_inventory_restocking`: `scenario` balanced (the default), par
-     level, average daily or as is; `restockDays` to cover; `bufferPct` for
+     level (up to the reorder point), average daily or as is; `restockDays` to cover; `bufferPct` for
      extra stock; `filters` with `orderOnly` for only the items to order.
 4. **Explain.** Lead with what needs action (late deliveries, stores with no
    order, items out or about to run out), then the figures behind it. Give
@@ -86,10 +87,18 @@ description: "Use for BiBo inventory questions, e.g. \"what is low on stock\", \
   next count. What is left in `today`, and on hand in `reorder` for a store
   with a commissary, are estimates that take sales off. Say which one you
   are quoting, and never mix them.
-- The stock reports read another record: the stock ledger that POS sales
-  and the older inventory records write. A company that keeps its stock in
-  the Inventory screen is answered by `read_dashboard`. When one answers
-  with nothing, try the other; when both answer and differ, say so.
+- The stock reports read the Inventory screen's records too, from the day
+  the company began using Inventory. A period that ends before that day is
+  read from the earlier stock ledger. The notices say which one was read:
+  pass that on, and never compare or add figures from the two as if they
+  were one record.
+- A store with no stock recorded in Inventory is left out of
+  `run_inventory_report`, and `run_inventory_restocking` plans for it as if
+  it had nothing. When the answer warns about such stores, say so first and
+  suggest counting their stock before ordering from the plan.
+- Usage in the stock reports is production, spoilage, goods sent out and
+  count shortfalls. Where none is recorded, it is what the register sold,
+  through the recipes.
 - "Made here" in `reorder` means the commissary makes the item itself.
   Nothing has to be bought for it; its ingredients are listed on their own.
 - Quantities are in each item's unit in BiBo. When the person uses

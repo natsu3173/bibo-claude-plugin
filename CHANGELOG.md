@@ -6,6 +6,16 @@ Changes to the BiBo connector itself (new reports, record kinds or rules)
 reach Claude as soon as the server is updated, without reinstalling. They are
 listed under the release that follows them.
 
+## 1.4.3 (2026-12-26)
+
+- Updated skill: `bibo-db-inventory`.
+- The BiBo connector changed in Screens and dashboards and Connection, sign-in
+  and limits. Claude gets these changes from the server, without reinstalling.
+- `bibo-db-inventory` follows the connector's new stock reports: they read
+  BiBo's Inventory from the day the company began using it, and the earlier
+  stock ledger for periods that ended before. Claude says which one was read,
+  and warns when stores have no stock counted yet.
+
 ## 1.4.2 (2026-12-24)
 
 - Updated skills: `bibo-db-dashboard`, `bibo-db-inventory`, `bibo-db-reports`

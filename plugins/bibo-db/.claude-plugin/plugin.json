@@ -1,7 +1,7 @@
 {
   "name": "bibo-db",
   "displayName": "BiBo",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "BiBo skills for Claude through your company's BiBo connector: reports, screens and dashboards for your own business units, ledger analysis, books checks and bank reconciliation, vouchers, petty cash, journal vouchers and expense requests prepared as drafts (also from receipt photos), approvals (purchase requests too), and PDF, Excel or CSV files. Claude saves, approves or rejects only after your yes, and never voids or deletes a record.",
   "author": {
     "name": "BIBO TECHNOLOGIES CORP",
